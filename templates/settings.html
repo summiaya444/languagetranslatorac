@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — LinguaFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;min-height:100vh;background:#0D0D1A;padding:2rem;}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:0.12;animation:float 9s ease-in-out infinite;}
+.b1{width:500px;height:500px;background:#8B5CF6;top:-150px;left:-100px;}
+.b2{width:400px;height:400px;background:#2DD4BF;bottom:-100px;right:-100px;animation-delay:-4s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-25px);}}
+.container{position:relative;z-index:1;max-width:520px;margin:0 auto;}
+.top-bar{display:flex;align-items:center;gap:12px;margin-bottom:2rem;}
+.back{color:rgba(240,240,255,0.4);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:5px;transition:color 0.2s;}
+.back:hover{color:#2DD4BF;}
+.brand{display:flex;align-items:center;gap:8px;}
+.brand-icon{width:36px;height:36px;background:linear-gradient(135deg,#8B5CF6,#2DD4BF);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.brand h2{font-family:'Syne',sans-serif;font-size:1.1rem;color:white;font-weight:800;}
+h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:white;margin-bottom:0.4rem;}
+.sub{color:rgba(240,240,255,0.4);font-size:13px;margin-bottom:2rem;}
+.section{background:#13132A;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:1.5rem;margin-bottom:1.25rem;}
+.section h3{font-family:'Syne',sans-serif;font-size:1rem;color:white;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.uid-display{background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(45,212,191,0.15));border:1.5px solid rgba(139,92,246,0.3);border-radius:14px;padding:1.25rem;text-align:center;margin-bottom:1rem;}
+.uid-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#2DD4BF;letter-spacing:2px;}
+.uid-note{color:rgba(240,240,255,0.4);font-size:11px;margin-top:4px;}
+.profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;}
+.profile-row:last-child{border-bottom:none;}
+.profile-row .key{color:rgba(240,240,255,0.4);font-weight:500;}
+.profile-row .val{color:#F0F0FF;font-weight:600;}
+.field{margin-bottom:1rem;}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(240,240,255,0.4);font-weight:600;margin-bottom:6px;}
+input{width:100%;background:#1A1A35;border:1.5px solid rgba(255,255,255,0.08);border-radius:12px;padding:11px 16px;color:#F0F0FF;font-family:'DM Sans',sans-serif;font-size:13.5px;outline:none;transition:border-color 0.2s;}
+input:focus{border-color:#8B5CF6;box-shadow:0 0 0 3px rgba(139,92,246,0.15);}
+input::placeholder{color:rgba(240,240,255,0.2);}
+.btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-violet{background:linear-gradient(135deg,#8B5CF6,#2DD4BF);color:white;box-shadow:0 4px 18px rgba(139,92,246,0.3);}
+.btn-violet:hover{transform:translateY(-2px);}
+.btn-danger{background:linear-gradient(135deg,#EF4444,#F97316);color:white;box-shadow:0 4px 18px rgba(239,68,68,0.25);}
+.msg{font-size:12.5px;margin-top:8px;display:none;padding:8px 12px;border-radius:8px;}
+.msg.success{background:rgba(45,212,191,0.1);border:1px solid rgba(45,212,191,0.3);color:#2DD4BF;}
+.msg.error{background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);color:#FF6B6B;}
+</style>
+</head>
+<body>
+<div class="bg-blob b1"></div>
+<div class="bg-blob b2"></div>
+<div class="container">
+  <div class="top-bar">
+    <a href="/app" class="back">← Back to App</a>
+    <div class="brand"><div class="brand-icon">🌐</div><h2>LinguaFlow</h2></div>
+  </div>
+  <h1>⚙️ Settings</h1>
+  <p class="sub">Manage your account and User ID</p>
+
+  <!-- Profile Info -->
+  <div class="section">
+    <h3>👤 Your Profile</h3>
+    <div class="uid-display">
+      <div class="uid-val" id="uid-val">{{ user.id }}</div>
+      <div class="uid-note">Your unique User ID — use this to login</div>
+    </div>
+    <div class="profile-row"><span class="key">Name</span><span class="val">{{ user.name }}</span></div>
+    <div class="profile-row"><span class="key">Email</span><span class="val">{{ user.email }}</span></div>
+    <div class="profile-row"><span class="key">Member Since</span><span class="val">{{ user.created }}</span></div>
+  </div>
+
+  <!-- Update Name -->
+  <div class="section">
+    <h3>✏️ Update Name</h3>
+    <div class="field"><label>New Name</label><input type="text" id="new-name" placeholder="Enter new name"></div>
+    <div class="field"><label>Confirm Password</label><input type="password" id="name-pw" placeholder="Enter your password"></div>
+    <button class="btn btn-violet" onclick="updateName()">Update Name</button>
+    <div class="msg" id="name-msg"></div>
+  </div>
+
+  <!-- Regenerate ID -->
+  <div class="section">
+    <h3>🔄 Generate New User ID</h3>
+    <p style="color:rgba(240,240,255,0.4);font-size:12.5px;margin-bottom:1rem;">Enter your password to generate a new User ID. Your data will stay safe!</p>
+    <div class="field"><label>Confirm Password</label><input type="password" id="regen-pw" placeholder="Enter your password"></div>
+    <button class="btn btn-danger" onclick="regenId()">Generate New ID</button>
+    <div class="msg" id="regen-msg"></div>
+  </div>
+
+  <!-- Logout -->
+  <div class="section">
+    <h3>🚪 Logout</h3>
+    <button class="btn" style="background:rgba(255,255,255,0.08);color:rgba(240,240,255,0.6);border:1px solid rgba(255,255,255,0.1);" onclick="window.location='/logout'">Logout from LinguaFlow</button>
+  </div>
+</div>
+
+<script>
+async function updateName() {
+  const name=document.getElementById('new-name').value.trim();
+  const pw=document.getElementById('name-pw').value;
+  const msg=document.getElementById('name-msg');
+  if(!name||!pw){showMsg(msg,'error','All fields required.');return;}
+  const res=await fetch('/update_profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,password:pw})});
+  const data=await res.json();
+  if(data.success){showMsg(msg,'success','Name updated! Refresh to see changes.');}
+  else{showMsg(msg,'error',data.error);}
+}
+async function regenId() {
+  const pw=document.getElementById('regen-pw').value;
+  const msg=document.getElementById('regen-msg');
+  if(!pw){showMsg(msg,'error','Password required.');return;}
+  if(!confirm('Generate a new User ID? Your old ID will no longer work for login.')) return;
+  const res=await fetch('/regenerate_id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  const data=await res.json();
+  if(data.success){
+    document.getElementById('uid-val').textContent=data.new_id;
+    showMsg(msg,'success','New ID: '+data.new_id+' — Save it!');
+  } else {showMsg(msg,'error',data.error);}
+}
+function showMsg(el,type,text){el.textContent=text;el.className='msg '+type;el.style.display='block';setTimeout(()=>el.style.display='none',4000);}
+</script>
+</body>
+</html>
